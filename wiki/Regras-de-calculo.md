@@ -36,3 +36,14 @@ Quantidade de cada região × IDC daquela região, somado.
 - Opção **"Regravar ações já preenchidas com o cálculo atual"** (ao lado de Baixar planilha atualizada, desligada por padrão):
   ligada, as ações a abrir já preenchidas também recebem S e T do cálculo atual (útil quando o calendário guardou valores de
   downloads antigos). Aprovado/Cancelado nunca mudam; sem IDC, T fica como estava; extração parcial só regrava se o cálculo for maior.
+
+## 6. Planilha nova de ofertas (desde 20/12/2026)
+A planilha com a aba **OFERTA** traz três categorias juntas. O site lê as duas versões (antiga e nova).
+- **Aba Sobremesas** do site: só linhas com SUBCATEGORIA = SOBREMESAS. **Aba Padaria**: só PADARIA IND. **Iogurtes**: nunca entram.
+  Linha sem subcategoria usa a subcategoria do PLU na aba BASE.
+- **Status**: coluna CONTROLE (ABRIR / APROVADO). Só ABRIR é calculado.
+- **DC único**: coluna "INVESTIMENTO DC2 UNITARIO" — o mesmo DC para SP, RJ, NE e CO; investimento = quantidade de todas as regiões × DC.
+  Sem DC: grava só a quantidade (sem inventar investimento).
+- **Praça**: coluna UF REGIÃO (SP ou NACIONAL = Brasil). "INTERIOR + VALE" na DESCRIÇÃO MATERIAL = só micro-regiões do interior e vale de SP.
+- **Família**: coluna FAMILIA; SKUs da família pela aba **BASE**.
+- **Fornecedor**: coluna FORNECEDOR; quando dá #N/A, o fabricante do PLU na aba BASE.

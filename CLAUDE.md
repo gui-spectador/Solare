@@ -51,6 +51,15 @@ não atualizar sem o usuário pedir. A wiki fica em `wiki/` (Como usar, Regras d
     T digitado e diferente do cálculo → mantém e escreve o cálculo na coluna **"Invest AD revisar"**.
   - Funciona com a extração loja a loja ou com o **relatório consolidado sem lojas** (Dia, Bandeira, Região/UF, Produto, Família,
     Fornecedor, Volume) — testado: mesmos números.
+- **Planilha nova de ofertas (20/12, aba OFERTA)** — também lida pelo site, sem perder a antiga:
+  CONTROLE = status; SUBCATEGORIA separa **SOBREMESAS / PADARIA IND / IOGURTES** (aba Sobremesas só lê sobremesas, aba Padaria só
+  padaria; iogurtes nunca entram; sem categoria na linha → subcategoria do PLU na aba BASE); **DC único** em "INVESTIMENTO DC2
+  UNITARIO" vale para SP, RJ, NE e CO (aceita texto "R$ 1,60"); praça em "UF REGIÃO" (NACIONAL = Brasil); a ação fica em
+  DESCRIÇÃO MATERIAL (Mini Extra, Minuto, "INTERIOR + VALE"); base de famílias = aba **BASE** (a maior entre BASE / BASE FAMILIA /
+  FAMILIA); fornecedor #N/A → NOM_FABRIC da BASE. Ao baixar, regras de formatação condicional sem fórmula (#REF! de outro arquivo)
+  são descartadas porque o ExcelJS não as regrava.
+- **Se o servidor for trocado**: o código mais novo está no artifact; recupere com Artifact `read` (o HTML vem salvo em arquivo),
+  pegue o conteúdo do `<body>` e troque o snapshot do Eyes por `null` para ter o `app.html`.
 - **Extração por fornecedor** (`extForns`, `extPeriods`, `extracaoPorPeriodo`): fornecedor = nome da coluna FORNECEDOR do calendário
   (nomes que caem no mesmo fornecedor das vendas são unidos); traz **todas** as ofertas ABRIR dele, uma aba por período, inclusive
   períodos sem venda (aba zerada), somando todos os arquivos de venda carregados. Formato da "APURAÇÃO - FRONERI" do usuário
