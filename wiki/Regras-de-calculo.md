@@ -47,3 +47,8 @@ A planilha com a aba **OFERTA** traz três categorias juntas. O site lê as duas
 - **Praça**: coluna UF REGIÃO (SP ou NACIONAL = Brasil). "INTERIOR + VALE" na DESCRIÇÃO MATERIAL = só micro-regiões do interior e vale de SP.
 - **Família**: coluna FAMILIA; SKUs da família pela aba **BASE**.
 - **Fornecedor**: coluna FORNECEDOR; quando dá #N/A, o fabricante do PLU na aba BASE.
+
+## 7. Ações por loja e coluna CONT. APURA (28/12/2026)
+- O status pode vir em STATUS, CONTROLE ou **CONT. APURA**. Só **ABRIR** é calculado. Linha com status vazio (ou outro texto) fica "Sem status": não é calculada nem alterada.
+- Quando a linha cita lojas com número — por exemplo "MPA 5781 / MPA 5425 / MPA 719" na UF REGIÃO — a quantidade é só a venda dessas lojas (família inteira, no período), sem filtro de praça nem de bandeira. Investimento = quantidade × DC.
+- Loja citada que não aparece nas vendas é avisada na conferência.

@@ -58,6 +58,9 @@ não atualizar sem o usuário pedir. A wiki fica em `wiki/` (Como usar, Regras d
   DESCRIÇÃO MATERIAL (Mini Extra, Minuto, "INTERIOR + VALE"); base de famílias = aba **BASE** (a maior entre BASE / BASE FAMILIA /
   FAMILIA); fornecedor #N/A → NOM_FABRIC da BASE. Ao baixar, regras de formatação condicional sem fórmula (#REF! de outro arquivo)
   são descartadas porque o ExcelJS não as regrava.
+- **28/12**: status também em **CONT. APURA**; com coluna de status, só **ABRIR** calcula — vazio/outro texto = "Sem status" (não muda).
+  Lojas na linha (`lojasDaLinha`: "MPA 5781 / MPA 719", "LOJA 123", "LJ", "MEX"… com 3–5 dígitos, em BANDEIRA, DESCRIÇÃO MATERIAL,
+  UF REGIÃO/PRAÇA ou OBS) → só a venda dessas lojas, sem filtro de praça/bandeira. Conferido com vendas reais (pacote de 28/12).
 - **Se o servidor for trocado**: o código mais novo está no artifact; recupere com Artifact `read` (o HTML vem salvo em arquivo),
   pegue o conteúdo do `<body>` e troque o snapshot do Eyes por `null` para ter o `app.html`.
 - **Extração por fornecedor** (`extForns`, `extPeriods`, `extracaoPorPeriodo`): fornecedor = nome da coluna FORNECEDOR do calendário
