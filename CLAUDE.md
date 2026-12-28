@@ -61,6 +61,8 @@ não atualizar sem o usuário pedir. A wiki fica em `wiki/` (Como usar, Regras d
 - **28/12**: status também em **CONT. APURA**; com coluna de status, só **ABRIR** calcula — vazio/outro texto = "Sem status" (não muda).
   Lojas na linha (`lojasDaLinha`: "MPA 5781 / MPA 719", "LOJA 123", "LJ", "MEX"… com 3–5 dígitos, em BANDEIRA, DESCRIÇÃO MATERIAL,
   UF REGIÃO/PRAÇA ou OBS) → só a venda dessas lojas, sem filtro de praça/bandeira. Conferido com vendas reais (pacote de 28/12).
+- **Extração por fornecedor (28/12)**: `naExtr` = todas as ABRIR (mesmo sem venda) + Aprovado/"Sem status" com período nas vendas
+  (Cancelado nunca). Cada oferta usa a mesma conta da linha (`Number.isFinite(L.vol)`): bandeira sem lojas nas vendas = zero, não "todas".
 - **Se o servidor for trocado**: o código mais novo está no artifact; recupere com Artifact `read` (o HTML vem salvo em arquivo),
   pegue o conteúdo do `<body>` e troque o snapshot do Eyes por `null` para ter o `app.html`.
 - **Extração por fornecedor** (`extForns`, `extPeriods`, `extracaoPorPeriodo`): fornecedor = nome da coluna FORNECEDOR do calendário
